@@ -1,0 +1,13 @@
+services:
+  c-server:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: c-http-server
+    init: true
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./src:/workspace/src
+    tty: true
+    stdin_open: true
